@@ -55,8 +55,14 @@
         const tlacidlo = document.querySelector('#tlacidlo');
         const sprava = document.querySelector('#sprava');
 
+        const tajne = 42;
+
         tlacidlo.addEventListener('click', () =>(
-            sprava.textContent = vstup.value;
+            if (tajne === Number(vstup.value)) {
+            sprava.textContent = 'Spravne';
+        } else if (tajne > Number(vstup.value)) {
+            sprava.textContent = 'Viac'; 
+        } else { sprava.textContent = 'Menej';
         ));
         </script>
 
