@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
+    <meta charset="utf-8">
     <style>
         body {
             background-color: gainsboro;
@@ -22,7 +23,6 @@
             color: #f5f5f5;
         }
     </style>
-  <meta charset="utf-8">
 </head>
 <body>
 
@@ -37,35 +37,18 @@
       <h2>Čo bude na tejto stránke?</h2>
       <ul>
           <li>Žánre</li>
-          <li>Najlepšie kapely zo žánrov/sub-žárnov</li>
+          <li>Najlepšie kapely zo žánrov/sub-žánrov</li>
           <li>História metalu</li>
       </ul>
   </div>
 
     <h1>Hadaj cislo</h1>
-    <p>myslim na cislo od 1 do 100</p>
+    <p>Myslím na číslo od 1 do 100</p>
 
     <input id="vstup" type="number">
     <button id="tlacidlo">Skus</button>
 
     <p id="sprava"></p>
-
-    <script>
-        const vstup = document.querySelector('#vstup');
-        const tlacidlo = document.querySelector('#tlacidlo');
-        const sprava = document.querySelector('#sprava');
-
-        const tajne = 42;
-
-        tlacidlo.addEventListener('click', () => {
-            if (tajne === Number(vstup.value)) {
-            sprava.textContent = 'Spravne';
-        } else if (tajne > Number(vstup.value)) {
-            sprava.textContent = 'Viac'; 
-        } else { sprava.textContent = 'Menej';
-        }
-        });
-        </script>
 
   <button id="tlacidlo-metal">Zázrak</button>
 
@@ -74,6 +57,31 @@
   <img src="https://imgs.search.brave.com/Z6zTFCA9MD4BDmFjSF_PRwVWBIGYFHMc0F6ipkAqW6U/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bnVjbGVhcmJsYXN0/LmNvbS9jZG4vc2hv/cC9maWxlcy9JbW1v/cnRhbF8tX1dhcl9B/Z2FpbnN0X0FsbC5q/cGc_dj0xNzA3ODE5/Njk0JndpZHRoPTMz/MA" alt="obrázok kapely Immortal">
 
   <script>
+      // Hra: Hádanie čísla
+      const vstup = document.querySelector('#vstup');
+      const tlacidlo = document.querySelector('#tlacidlo');
+      const sprava = document.querySelector('#sprava');
+
+      const tajne = 42;
+
+      tlacidlo.addEventListener('click', () => {
+          const tip = Number(vstup.value);
+          
+          if (vstup.value === "") {
+              sprava.textContent = 'Zadaj nejaké číslo!';
+              return;
+          }
+
+          if (tajne === tip) {
+              sprava.textContent = 'Správne!';
+          } else if (tajne > tip) {
+              sprava.textContent = 'Viac'; 
+          } else { 
+              sprava.textContent = 'Menej';
+          }
+      });
+
+      // Tmavý režim
       const tlacidloMetal = document.querySelector('#tlacidlo-metal');
       const popis = document.querySelector('#popis');
 
