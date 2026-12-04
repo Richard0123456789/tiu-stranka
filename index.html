@@ -45,10 +45,10 @@
     <h1>Hadaj cislo</h1>
     <p>myslim na cislo od 1 do 100</p>
 
-    <input id="vstup type="number">
+    <input id="vstup" type="number">
     <button id="tlacidlo">Skus</button>
 
-    <p id="sprava></p>
+    <p id="sprava"></p>
 
     <script>
         const vstup = document.querySelector('#vstup');
@@ -57,13 +57,14 @@
 
         const tajne = 42;
 
-        tlacidlo.addEventListener('click', () =>(
+        tlacidlo.addEventListener('click', () => {
             if (tajne === Number(vstup.value)) {
             sprava.textContent = 'Spravne';
         } else if (tajne > Number(vstup.value)) {
             sprava.textContent = 'Viac'; 
         } else { sprava.textContent = 'Menej';
-        ));
+        }
+        });
         </script>
 
   <button id="tlacidlo-metal">Zázrak</button>
@@ -73,10 +74,10 @@
   <img src="https://imgs.search.brave.com/Z6zTFCA9MD4BDmFjSF_PRwVWBIGYFHMc0F6ipkAqW6U/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bnVjbGVhcmJsYXN0/LmNvbS9jZG4vc2hv/cC9maWxlcy9JbW1v/cnRhbF8tX1dhcl9B/Z2FpbnN0X0FsbC5q/cGc_dj0xNzA3ODE5/Njk0JndpZHRoPTMz/MA" alt="obrázok kapely Immortal">
 
   <script>
-      const tlacidlo = document.querySelector('#tlacidlo-metal');
+      const tlacidloMetal = document.querySelector('#tlacidlo-metal');
       const popis = document.querySelector('#popis');
 
-      tlacidlo.addEventListener('click', () => {
+      tlacidloMetal.addEventListener('click', () => {
           document.body.classList.toggle('tmavy-rezim');
           popis.textContent = 'WoW!';
       });
